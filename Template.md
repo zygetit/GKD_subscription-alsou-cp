@@ -6,10 +6,24 @@
 
 ## 添加订阅
 
-在 GKD 的订阅管理中添加远程订阅，粘贴以下地址。
+在 GKD 的订阅管理中添加远程订阅。以下地址提供同一份规则，**任选一个**即可。建议优先使用 GitHub 直连，访问不畅时可选用第三方地址，缓存可能导致更新稍有延迟。
+
+### GitHub Raw 直连
 
 ```text
 https://raw.githubusercontent.com/zygetit/GKD_subscription-alsou-cp/main/dist/zygetit_gkd.json5
+```
+
+### jsDelivr CDN
+
+```text
+https://cdn.jsdelivr.net/gh/zygetit/GKD_subscription-alsou-cp@main/dist/zygetit_gkd.json5
+```
+
+### raw.githack.com 代理
+
+```text
+https://raw.githack.com/zygetit/GKD_subscription-alsou-cp/main/dist/zygetit_gkd.json5
 ```
 
 如果已安装原版（ID `666`），请先停用原版，再添加精简版。两份订阅独立生效，添加精简版不会关闭原版规则。后续在 GKD 中刷新订阅即可检查更新。
