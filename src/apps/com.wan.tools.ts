@@ -21,18 +21,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 2,
-      name: '功能类-自动识别解析链接',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds: 'com.one.downloadtools.ui.activity.HomeActivity',
-          matches: '[text="识别解析"]',
-          snapshotUrls: 'https://i.gkd.li/i/13392085',
-        },
-      ],
-    },
-    {
       key: 3,
       name: '全屏广告-开通会员弹窗',
       fastQuery: true,

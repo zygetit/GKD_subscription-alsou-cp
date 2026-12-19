@@ -17,18 +17,5 @@ export default defineGkdApp({
         },
       ],
     },
-    {
-      key: 1,
-      name: '功能类-自动原图',
-      desc: '如果没有勾选原图, 则勾选',
-      rules: [
-        {
-          activityIds:
-            'com.yuque.mobile.android.app.rn.activity.ReactNativeMainActivity',
-          matches: 'ViewGroup[desc="原图未勾选"][clickable=true][childCount=2]',
-          snapshotUrls: 'https://i.gkd.li/i/12911013',
-        },
-      ],
-    },
   ],
 });

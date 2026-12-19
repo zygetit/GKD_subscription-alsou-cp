@@ -31,33 +31,5 @@ export default defineGkdApp({
         },
       ],
     },
-    {
-      key: 2,
-      name: '通知提示-i珍食公告弹窗',
-      desc: '勾选[我已了解]-点击[確認]',
-      matchTime: 10000,
-      actionMaximum: 1,
-      resetMatch: 'app',
-      rules: [
-        {
-          key: 0,
-          fastQuery: true,
-          activityIds: '.activity_ibon.IMapActivity',
-          matches:
-            '@[visibleToUser=true][text="atom-button-control-check-box-btn-check-box-n@3x"][checked=false] <<n [vid="web_view"]',
-          exampleUrls: 'https://e.gkd.li/a36088c2-79a7-4167-bb77-7bd9be05696b',
-          snapshotUrls: 'https://i.gkd.li/i/15806673',
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          fastQuery: true,
-          activityIds: '.activity_ibon.IMapActivity',
-          matches: '@[visibleToUser=true][text="確認"] <<n [vid="web_view"]',
-          exampleUrls: 'https://e.gkd.li/a36088c2-79a7-4167-bb77-7bd9be05696b',
-          snapshotUrls: 'https://i.gkd.li/i/15806673',
-        },
-      ],
-    },
   ],
 });

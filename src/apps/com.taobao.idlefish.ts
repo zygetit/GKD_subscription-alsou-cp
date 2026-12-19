@@ -151,21 +151,5 @@ export default defineGkdApp({
         },
       ],
     },
-    {
-      key: 7,
-      name: '功能类-关闭小额免密支付',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds: 'com.alipay.android.msp.ui.views.MspContainerActivity',
-          matches:
-            '@CheckBox[clickable=true][checked=true] < * - [text$="免密支付"][visibleToUser=true]',
-          snapshotUrls: [
-            'https://i.gkd.li/i/23455398', // 关闭前
-            'https://i.gkd.li/i/23455378', // 关闭后
-          ],
-        },
-      ],
-    },
   ],
 });

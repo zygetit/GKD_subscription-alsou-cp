@@ -219,35 +219,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 13,
-      name: '功能类-关闭小额免密支付',
-      desc: '在支付前/后出现',
-      rules: [
-        {
-          key: 0,
-          fastQuery: true,
-          activityIds: 'com.alipay.android.msp.ui.views.MspContainerActivity',
-          matches:
-            '[text="关闭"] < @[clickable=true] <3 * < * + * >3 [text$="小额免密支付"]',
-          exampleUrls:
-            'https://m.gkd.li/57941037/2322af2e-52e2-4059-9757-f26940f4b2fc',
-          snapshotUrls: 'https://i.gkd.li/i/13438414',
-        },
-        {
-          key: 1,
-          fastQuery: true,
-          activityIds: 'com.alipay.android.msp.ui.views.MspContainerActivity',
-          matches: '@[checked=true] < * - [text="开通淘宝小额免密支付"]',
-          exampleUrls:
-            'https://m.gkd.li/57941037/3ae78555-c0a5-4f76-8096-c4d1593ebb77',
-          snapshotUrls: [
-            'https://i.gkd.li/i/14471853', // 关闭前
-            'https://i.gkd.li/i/14471858', // 关闭后
-          ],
-        },
-      ],
-    },
-    {
       key: 14,
       name: '功能类-将小组件添加到手机桌面',
       desc: '点击取消',
@@ -282,27 +253,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 16,
-      name: '全屏广告-花呗推荐弹窗',
-      fastQuery: true,
-      actionMaximum: 1,
-      rules: [
-        {
-          key: 2,
-          activityIds: 'com.alipay.android.msp.ui.views.MspContainerActivity',
-          matches: [
-            '[text*="花呗升级" || text*="花呗服务" || text$="开通花呗"][visibleToUser=true]',
-            '@[clickable=true] >n [text="暂不升级，继续付款" || text="关闭"][visibleToUser=true]',
-          ],
-          snapshotUrls: [
-            'https://i.gkd.li/i/13691864',
-            'https://i.gkd.li/i/13628020',
-            'https://i.gkd.li/i/13898735',
-          ],
-        },
-      ],
-    },
-    {
       key: 19,
       name: '局部广告-商品详情页直播悬浮窗',
       desc: '点击关闭',
@@ -315,50 +265,6 @@ export default defineGkdApp({
             'com.taobao.android.detail.wrapper.activity.DetailActivity',
           matches: '[vid="view_close"]',
           snapshotUrls: 'https://i.gkd.li/i/15124094',
-        },
-      ],
-    },
-    {
-      key: 20,
-      name: '功能类-登录授权',
-      desc: '点击[确认授权]',
-      rules: [
-        {
-          activityIds: 'com.taobao.browser.BrowserActivity',
-          matches: '[text="确认授权"][visibleToUser=true]',
-          exampleUrls: 'https://e.gkd.li/e6250a9c-3fee-4470-8c7c-1d28ea63d2a5',
-          snapshotUrls: 'https://i.gkd.li/i/18271783',
-        },
-      ],
-    },
-    {
-      key: 21,
-      name: '全屏广告-支付后的推荐弹窗',
-      desc: '点击关闭',
-      rules: [
-        {
-          key: 0,
-          fastQuery: true,
-          activityIds: 'com.alipay.android.msp.ui.views.MspContainerActivity',
-          matches: [
-            '[text$="推荐你"][visibleToUser=true]',
-            '@[clickable=true] > [text="关闭"][visibleToUser=true]',
-          ],
-          exampleUrls: 'https://e.gkd.li/1646b159-a3ca-4cd8-9519-729e70acb72a',
-          snapshotUrls: [
-            'https://i.gkd.li/i/14155537',
-            'https://i.gkd.li/i/18296345',
-            'https://i.gkd.li/i/22113615',
-          ],
-        },
-        {
-          key: 1,
-          name: '充值类商品界面广告',
-          fastQuery: true,
-          activityIds: 'com.taobao.weex.WXActivity',
-          matches:
-            '@ImageView[clickable=true][width<150 && height<155] < FrameLayout <2 FrameLayout < FrameLayout < FrameLayout < FrameLayout <2 [vid="weex_render_view"]',
-          snapshotUrls: 'https://i.gkd.li/i/23923991',
         },
       ],
     },

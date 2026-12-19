@@ -1,11 +1,12 @@
 {
-  "name": "@aisouler/gkd_subscription",
+  "name": "zygetit-gkd-subscription",
+  "private": true,
   "version": "0.0.0",
   "type": "module",
   "gkd": {
     "outDir": "dist",
-    "file": "AIsouler_gkd.json5",
-    "versionFile": "AIsouler_gkd.version.json5",
+    "file": "zygetit_gkd.json5",
+    "versionFile": "zygetit_gkd.version.json5",
     "changelog": "CHANGELOG.md",
     "README.md": "README.md"
   },

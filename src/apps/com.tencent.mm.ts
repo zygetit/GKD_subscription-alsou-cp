@@ -116,173 +116,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 1,
-      name: '功能类-电脑微信快捷自动登录',
-      fastQuery: true,
-      matchTime: 10000,
-      actionMaximum: 1,
-      rules: [
-        {
-          activityIds: [
-            '.plugin.webwx.ui.ExtDeviceWXLoginUI',
-            '.ui.LauncherUI',
-          ],
-          matches: [
-            '[text="登录 Windows 微信" || text^="Log in to Weixin for"][visibleToUser=true]',
-            '[text="登录" || text="Log In"][visibleToUser=true]',
-          ],
-          snapshotUrls: [
-            'https://i.gkd.li/i/13522625',
-            'https://i.gkd.li/i/13522577',
-            'https://i.gkd.li/i/22356438',
-          ],
-        },
-      ],
-    },
-    {
-      key: 2,
-      name: '功能类-自动授权登录',
-      desc: '自动允许使用头像昵称等',
-      fastQuery: true,
-      actionMaximum: 1,
-      rules: [
-        {
-          key: 0,
-          activityIds: [
-            '.plugin.base.stub.UIEntryStub',
-            '.ui.LauncherUI',
-            '.plugin.webview.ui.tools.MMWebViewUI',
-            '.plugin.webview.ui.tools.SDKOAuthUI',
-          ],
-          matches: [
-            '[text^="获取你的" || text^="取得你的" || text^="你的昵称"]',
-            '[text="允许" || text="允許"]',
-          ],
-          snapshotUrls: [
-            'https://i.gkd.li/i/12663602',
-            'https://i.gkd.li/i/13065462',
-            'https://i.gkd.li/i/15271716',
-            'https://i.gkd.li/i/16972565',
-            'https://i.gkd.li/i/19496823',
-          ],
-        },
-        {
-          preKeys: [0],
-          activityIds: '.plugin.webview.ui.tools.SDKOAuthOtherUI',
-          matches: [
-            '[text="申请获得"][visibleToUser=true]',
-            '[text="允许"][visibleToUser=true]',
-          ],
-          snapshotUrls: 'https://i.gkd.li/i/24560465',
-        },
-      ],
-    },
-    {
-      key: 4,
-      name: '功能类-微信读书网页版扫码登录自动授权',
-      matchTime: 10000,
-      actionMaximum: 1,
-      activityIds: '.plugin.webview.ui.tools.MMWebViewUI',
-      rules: [
-        {
-          key: 1,
-          matches: '[text="微信读书网页版"] +3 Button[text="登 录"]',
-          snapshotUrls: 'https://i.gkd.li/i/12506197',
-        },
-        {
-          preKeys: [1],
-          key: 2,
-          action: 'back',
-          matches: '[text="登录成功"]',
-          snapshotUrls: 'https://i.gkd.li/i/12506201',
-        },
-      ],
-    },
-    {
-      key: 5,
-      name: '功能类-自动领取微信红包',
-      desc: '自动领取私聊红包,群聊红包',
-      fastQuery: true,
-      rules: [
-        {
-          key: 1,
-          name: '点击别人发的红包',
-          activityIds: [
-            '.ui.LauncherUI',
-            '.ui.chatting.variants.ChattingMainUI',
-          ],
-          matches:
-            'LinearLayout[childCount=1] >2 @FrameLayout[clickable=true] >2 LinearLayout[getChild(1).childCount=1] +2 RelativeLayout > [text="微信红包"]',
-          snapshotUrls: [
-            'https://i.gkd.li/i/18134826',
-            'https://i.gkd.li/i/24347101',
-          ],
-          excludeSnapshotUrls: [
-            'https://i.gkd.li/i/18134823', // 自己发的， LinearLayout[childCount=1] 区分
-            'https://i.gkd.li/i/18134833', // 已领取的， getChild(1).childCount=1 区分
-          ],
-        },
-        {
-          preKeys: [1],
-          key: 2,
-          name: '点击红包-开',
-          matchRoot: true,
-          activityIds: '.plugin.luckymoney.ui.LuckyMoney',
-          matches: '@Button[desc="开"] -3 LinearLayout >2 [text$="红包"]',
-          snapshotUrls: [
-            'https://i.gkd.li/i/18134828',
-            'https://i.gkd.li/i/21177180',
-          ],
-          excludeSnapshotUrls: 'https://i.gkd.li/i/12567698', // 金币动画的快照
-        },
-        {
-          preKeys: [1, 2],
-          name: '从红包结算界面返回',
-          activityIds: '.plugin.luckymoney.ui.LuckyMoney',
-          matches: '@ImageView[desc="返回"] +n LinearLayout >8 [text$="红包"]',
-          snapshotUrls: [
-            'https://i.gkd.li/i/18134829',
-            'https://i.gkd.li/i/18135031',
-            'https://i.gkd.li/i/23825631',
-            'https://i.gkd.li/i/24414957',
-          ],
-        },
-      ],
-    },
-    {
-      key: 7,
-      name: '功能类-自动选中发送原图',
-      desc: '自动选中底部中间的发送原图，可手动取消勾选',
-      actionMaximum: 1,
-      activityIds: [
-        '.plugin.gallery.ui.AlbumPreviewUI',
-        '.plugin.gallery.ui.ImagePreviewUI',
-      ],
-      rules: [
-        {
-          key: 1,
-          fastQuery: true,
-          anyMatches: [
-            '@[desc="未选中,原图,复选框"][visibleToUser=true] + [text="原图"]',
-            '@[desc="未选中,原图,复选框"][visibleToUser=true]',
-          ],
-          exampleUrls: [
-            'https://e.gkd.li/32dc0943-e85f-416d-bb01-6ed610d4bdd8',
-            'https://e.gkd.li/93d41161-ab69-4c2d-83bb-637d7292f5e6',
-          ],
-          snapshotUrls: [
-            'https://i.gkd.li/i/16987145', // 未选中
-            'https://i.gkd.li/i/16987144', // 未选中
-            'https://i.gkd.li/i/19625049', // 无法快速查询
-          ],
-          excludeSnapshotUrls: [
-            'https://i.gkd.li/i/16987141', // 已选中
-            'https://i.gkd.li/i/16987147', // 已选中
-          ],
-        },
-      ],
-    },
-    {
       key: 9,
       name: '功能类-自动查看原图',
       desc: '自动点击底部左侧[查看原图]按钮',
@@ -341,20 +174,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 11,
-      name: '功能类-网页版文件传输助手扫码自动授权',
-      fastQuery: true,
-      matchTime: 10000,
-      actionMaximum: 1,
-      rules: [
-        {
-          activityIds: '.ui.LauncherUI',
-          matches: '[text="打开网页版文件传输助手"] + * > Button[text="打开"]',
-          snapshotUrls: 'https://i.gkd.li/i/12793745',
-        },
-      ],
-    },
-    {
       key: 17,
       name: '青少年模式',
       fastQuery: true,
@@ -384,28 +203,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 18,
-      name: '功能类-青少年模式自动点击验证密码',
-      desc: '点击“验证密码”以申请临时访问',
-      matchTime: 10000,
-      actionMaximum: 1,
-      rules: [
-        {
-          key: 0,
-          fastQuery: true,
-          activityIds: '.plugin.teenmode.ui.AuthorizationRequestUI',
-          matches: '@LinearLayout[childCount=2] > TextView[text="验证密码"]',
-          snapshotUrls: 'https://i.gkd.li/i/13588338',
-        },
-        {
-          key: 1,
-          activityIds: '.plugin.webview.ui.tools.MMWebViewUI',
-          matches: 'View[desc="验证密码"][clickable=true]',
-          snapshotUrls: 'https://i.gkd.li/i/13631987',
-        },
-      ],
-    },
-    {
       key: 19,
       name: '功能类-订阅号-展开更早的消息',
       rules: [
@@ -424,19 +221,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 22,
-      name: '功能类-开启青少年模式后的每日验证',
-      desc: '点击"验证密码"',
-      rules: [
-        {
-          activityIds: '.plugin.webview.ui.tools.MMWebViewUI',
-          matches:
-            'WebView[childCount=6] View[index=4] > [text="验证密码"][clickable=true]',
-          snapshotUrls: 'https://i.gkd.li/i/14050004',
-        },
-      ],
-    },
-    {
       key: 25,
       name: '局部广告-订阅号消息-推荐文章',
       desc: '点击关闭',
@@ -447,35 +231,6 @@ export default defineGkdApp({
           matches:
             'View[childCount=2] > View[desc$="推​荐​"][childCount=3] > ImageView[index=2][clickable=true][visibleToUser=true]',
           snapshotUrls: 'https://i.gkd.li/i/14392392',
-        },
-      ],
-    },
-    {
-      key: 26,
-      name: '功能类-付款后自动点击完成/返回商家',
-      rules: [
-        {
-          key: 0,
-          fastQuery: true,
-          activityIds: '.framework.app.UIPageFragmentActivity',
-          matches:
-            '[vid="kinda_button_impl_wrapper"][desc="完成" || desc="返回商家"]',
-          exampleUrls:
-            'https://m.gkd.li/57941037/a5177d9d-6745-443f-baf5-af57153430d8',
-          snapshotUrls: [
-            'https://i.gkd.li/i/14399355',
-            'https://i.gkd.li/i/14662147',
-            'https://i.gkd.li/i/24157874',
-          ],
-          excludeSnapshotUrls: 'https://i.gkd.li/i/14532946',
-        },
-        {
-          key: 1,
-          versionCode: { minimum: 2980 },
-          activityIds: '.plugin.lite.ui.WxaLiteAppTransparentLiteUI',
-          matches: 'Button[desc="返回商家"][visibleToUser=true]',
-          exampleUrls: 'https://e.gkd.li/e7acbb38-c602-4ea4-88ec-7604c3aeae06',
-          snapshotUrls: 'https://i.gkd.li/i/24141842',
         },
       ],
     },
@@ -512,27 +267,6 @@ export default defineGkdApp({
           exampleUrls:
             'https://m.gkd.li/57941037/590eb619-9987-4edf-98a8-17146ffeda10',
           snapshotUrls: 'https://i.gkd.li/i/14436190',
-        },
-      ],
-    },
-    {
-      key: 29,
-      name: '功能类-解锁 Windows 微信',
-      desc: '点击[解锁]',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds: '.plugin.webwx.ui.WebWXUnlockUI',
-          anyMatches: [
-            '[text="解锁"][clickable=true][visibleToUser=true]',
-            '@[text="解锁"][clickable=true] < LinearLayout -2 [text^="解锁"][visibleToUser=true]',
-          ],
-          exampleUrls:
-            'https://m.gkd.li/57941037/85bb6dcd-0d04-46c1-af14-6e4b57ff4dca',
-          snapshotUrls: [
-            'https://i.gkd.li/i/14490116',
-            'https://i.gkd.li/i/23688962',
-          ],
         },
       ],
     },
@@ -596,36 +330,6 @@ export default defineGkdApp({
           exampleUrls:
             'https://m.gkd.li/57941037/43632b72-d389-4fe7-9708-dac78e900679',
           snapshotUrls: 'https://i.gkd.li/i/14645385',
-        },
-      ],
-    },
-    {
-      key: 34,
-      name: '功能类-付款时自动点击[支付]',
-      actionMaximum: 1,
-      rules: [
-        {
-          key: 0,
-          fastQuery: true,
-          activityIds: '.framework.app.UIPageFragmentActivity',
-          matches:
-            'ViewGroup + ViewGroup > ViewGroup > [vid="kinda_button_impl_wrapper"][desc="支付"]',
-          snapshotUrls: [
-            'https://i.gkd.li/i/15144570',
-            'https://i.gkd.li/i/15144571',
-            'https://i.gkd.li/i/15360745',
-            'https://i.gkd.li/i/24157875',
-          ],
-        },
-        {
-          key: 1,
-          matchRoot: true,
-          forcedTime: 100000, // https://github.com/AIsouler/GKD_subscription/issues/1486
-          versionCode: { minimum: 2960 },
-          activityIds: '.plugin.lite.ui.WxaLiteAppTransparentLiteUI',
-          matches:
-            '[desc^="付款方式"] + Button[desc="支付"][visibleToUser=true]',
-          snapshotUrls: 'https://i.gkd.li/i/23746748',
         },
       ],
     },
@@ -770,23 +474,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 39,
-      name: '功能类-语音/视频通话呼入10秒后自动点击接听',
-      rules: [
-        {
-          matchTime: 15000,
-          actionDelay: 10000,
-          activityIds: ['.plugin.voip.ui.VideoActivity', '.ui.LauncherUI'],
-          matches: 'Button[desc="接听"][visibleToUser=true]',
-          exampleUrls: 'https://e.gkd.li/fbfea6ba-ce43-4641-a919-9c21fa49dc73',
-          snapshotUrls: [
-            'https://i.gkd.li/i/18225086',
-            'https://i.gkd.li/i/23295677',
-          ],
-        },
-      ],
-    },
-    {
       key: 40,
       name: '功能类-点击语音条菜单里的转文字',
       desc: '点击 长按语音条后弹出的菜单 中的转文字',
@@ -805,29 +492,6 @@ export default defineGkdApp({
             'https://i.gkd.li/i/19792042',
             'https://i.gkd.li/i/25002786',
           ],
-        },
-      ],
-    },
-    {
-      key: 41,
-      name: '功能类-自动接龙',
-      desc: '手动点接龙后点击加号再点击发送',
-      fastQuery: true,
-      activityIds: '.plugin.groupsolitaire.ui.GroupSolitatireEditUI',
-      rules: [
-        {
-          key: 0,
-          matches:
-            '@[desc="添加"] -n LinearLayout > [text^="由"][text*="发起接龙"][visibleToUser=true]',
-          exampleUrls: 'https://e.gkd.li/5f446d2a-432f-4dca-9bb7-81eba83713c6',
-          snapshotUrls: 'https://i.gkd.li/i/21705413',
-        },
-        {
-          preKeys: [0],
-          matches:
-            '@[text="发送"] < LinearLayout < LinearLayout < LinearLayout - [vid="actionbar_up_indicator"][visibleToUser=true]',
-          exampleUrls: 'https://e.gkd.li/30f0f903-0a1a-422e-991c-02b7cbedc2da',
-          snapshotUrls: 'https://i.gkd.li/i/21705384',
         },
       ],
     },
@@ -854,22 +518,6 @@ export default defineGkdApp({
           matches:
             'ImageView[childCount=0] - ImageView[childCount=0] < RelativeLayout[childCount=2] < LinearLayout < @LinearLayout[clickable=true][visibleToUser=true] <n ListView <n RelativeLayout < FrameLayout < FrameLayout < FrameLayout < ViewGroup < FrameLayout < FrameLayout < [id="android:id/content"]',
           snapshotUrls: 'https://i.gkd.li/i/23737039',
-        },
-      ],
-    },
-    {
-      key: 44,
-      name: '功能类-自动允许打开外部应用',
-      desc: '点击允许',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds: '.plugin.webview.ui.tools.MMWebViewUI',
-          matches: [
-            '[text^="即将离开微信"][visibleToUser=true]',
-            '[text="允许"][visibleToUser=true]',
-          ],
-          snapshotUrls: 'https://i.gkd.li/i/24161524',
         },
       ],
     },

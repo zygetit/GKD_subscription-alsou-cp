@@ -5,25 +5,6 @@ export default defineGkdApp({
   name: '云闪付',
   groups: [
     {
-      key: 2,
-      name: '分段广告-支付完成界面卡片广告',
-      fastQuery: true,
-      activityIds: 'com.unionpay.activity.react.UPActivityReactNative',
-      rules: [
-        {
-          key: 0,
-          matches: '[id="bannerBox"] > @View[clickable=true] > [text="广告"]',
-          snapshotUrls: 'https://i.gkd.li/i/13070564',
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          matches: '[text="关闭广告"]',
-          snapshotUrls: 'https://i.gkd.li/i/13070974',
-        },
-      ],
-    },
-    {
       key: 9,
       name: '局部广告-右侧悬浮广告',
       actionMaximum: 1,

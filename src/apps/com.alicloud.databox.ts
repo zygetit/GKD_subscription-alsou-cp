@@ -80,20 +80,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 5,
-      name: '功能类-扫描二维码登录时自动点击登录',
-      fastQuery: true,
-      actionMaximum: 1,
-      resetMatch: 'app',
-      rules: [
-        {
-          activityIds: 'com.taobao.login4android.scan.QrScanActivity',
-          matches: '[text="确认并登录"][clickable=true]',
-          snapshotUrls: 'https://i.gkd.li/i/14414503', // 该页面不允许截图所以快照页面是黑屏，但不影响编写规则
-        },
-      ],
-    },
-    {
       key: 6,
       name: '全屏广告-[容量使用超限]提示',
       desc: '点击关闭',

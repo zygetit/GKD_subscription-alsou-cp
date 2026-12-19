@@ -81,19 +81,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 5,
-      name: '功能类-丁香园安全中心-自动点击继续访问',
-      rules: [
-        {
-          key: 0,
-          action: 'clickCenter',
-          activityIds: '.common.OuterWebViewActivity',
-          matches: '@Button[text="继续访问"][clickable=true]',
-          snapshotUrls: 'https://i.gkd.li/i/24845324',
-        },
-      ],
-    },
-    {
       key: 6,
       name: '功能类-自动点击查看答案',
       rules: [

@@ -21,21 +21,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 2,
-      name: '全屏广告-小额免密支付弹窗',
-      desc: '点击关闭',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds:
-            'com.huawei.petalpay.userapp.function.withhold.view.activity.PetalPayGuideSmallFreePwdActivity',
-          matches: ['[text="开通小额免密支付"]', '[vid="title_close_btn"]'],
-          exampleUrls: 'https://e.gkd.li/7fcdf7d8-d9db-4b30-840d-3f656f645fe3',
-          snapshotUrls: 'https://i.gkd.li/i/16397908',
-        },
-      ],
-    },
-    {
       key: 3,
       name: '分段广告-首页卡片广告',
       fastQuery: true,
@@ -53,19 +38,6 @@ export default defineGkdApp({
           matches: '[text="直接关闭"]',
           exampleUrls: 'https://e.gkd.li/f0d67fb4-ccdb-443b-8e4e-9dff2242a84f',
           snapshotUrls: 'https://i.gkd.li/i/16833452',
-        },
-      ],
-    },
-    {
-      key: 4,
-      name: '功能类-支付成功后点击关闭',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds: 'com.huawei.nfc.carrera.ui.swipe.SwipeResultActivity',
-          matches: '[vid="btn_completed"][visibleToUser=true]',
-          exampleUrls: 'https://e.gkd.li/984fd805-ad50-4ffc-adce-fffe42109e98',
-          snapshotUrls: 'https://i.gkd.li/i/18146717',
         },
       ],
     },

@@ -5,48 +5,6 @@ export default defineGkdApp({
   name: '支付宝',
   groups: [
     {
-      key: 0,
-      name: '全屏广告-关闭花呗升级弹窗',
-      fastQuery: true,
-      rules: [
-        {
-          key: 1,
-          activityIds: [
-            'com.alipay.android.msp.ui.views.MspContainerActivity',
-            'com.alipay.android.msp.ui.views.MspUniRenderActivity',
-          ],
-          matches: [
-            '[text="根据相关法律法规要求，请尽快完成花呗升级"]',
-            'FrameLayout > FrameLayout  > FrameLayout > [text="关闭"]',
-          ],
-          snapshotUrls: [
-            'https://i.gkd.li/i/13183946',
-            'https://i.gkd.li/i/12826077',
-          ],
-        },
-        {
-          key: 2,
-          activityIds: 'com.alipay.android.msp.ui.views.MspContainerActivity',
-          matches: [
-            '[text*="花呗服务"]',
-            '@[clickable=true] >2 [text="暂不升级，继续付款"]',
-          ],
-          snapshotUrls: [
-            'https://i.gkd.li/i/13631362',
-            'https://i.gkd.li/i/13857535',
-          ],
-        },
-        {
-          key: 3,
-          activityIds:
-            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
-          matches:
-            '@Image[width<90] - [text="花呗服务升级"] <<3 Dialog <2 View < View[index=parent.childCount.minus(1)] <n WebView <<4 [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
-          snapshotUrls: 'https://i.gkd.li/i/25000603',
-        },
-      ],
-    },
-    {
       key: 1,
       name: '权限提示-定位权限',
       fastQuery: true,
@@ -197,43 +155,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 11,
-      name: '全屏广告-借呗消费信贷协议',
-      desc: '点击X',
-      rules: [
-        {
-          activityIds:
-            'com.alipay.mobile.nebulax.integration.mpaas.activity.NebulaActivity$Main',
-          matches:
-            '[text="同意协议并刷脸验证"] < * -4 * >2 Image[visibleToUser=true]',
-          snapshotUrls: 'https://i.gkd.li/i/13915022',
-        },
-      ],
-    },
-    {
-      key: 12,
-      name: '功能类-支付后自动点击完成',
-      fastQuery: true,
-      rules: [
-        {
-          activityIds: [
-            'com.alipay.android.msp.ui.views.MspContainerActivity',
-            'com.alipay.android.phone.businesscommon.ucdp.nfc.activity.NResPageActivity',
-          ],
-          matches: [
-            '[text="支付成功" || text="充值成功" || text="提交成功"]',
-            '[text="完成"]',
-          ],
-          snapshotUrls: [
-            'https://i.gkd.li/i/14008852',
-            'https://i.gkd.li/i/16328809',
-            'https://i.gkd.li/i/17503266',
-            'https://i.gkd.li/i/17686972',
-          ],
-        },
-      ],
-    },
-    {
       key: 13,
       name: '全屏广告-弹窗广告',
       desc: '点击关闭',
@@ -283,29 +204,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 14,
-      name: '全屏广告-支付后的推荐弹窗',
-      desc: '点击关闭',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds: 'com.alipay.android.msp.ui.views.MspContainerActivity',
-          matches: [
-            '[text$="推荐你"][visibleToUser=true]',
-            '@[clickable=true] > [text="关闭"]',
-          ],
-          exampleUrls:
-            'https://m.gkd.li/57941037/8daecaeb-35f0-4f3a-8d5a-a19098a992d5',
-          snapshotUrls: [
-            'https://i.gkd.li/i/14060628',
-            'https://i.gkd.li/i/14893122',
-            'https://i.gkd.li/i/15050300',
-            'https://i.gkd.li/i/20684144',
-          ],
-        },
-      ],
-    },
-    {
       key: 16,
       name: '分段广告-扫码乘车后出现的广告',
       desc: '点击[展开更多]-点击[对该内容不感兴趣]',
@@ -332,37 +230,6 @@ export default defineGkdApp({
             'https://i.gkd.li/i/14546047',
             'https://i.gkd.li/i/15209602',
           ],
-        },
-      ],
-    },
-    {
-      key: 17,
-      name: '全屏广告-关闭免密支付广告',
-      actionMaximum: 1,
-      rules: [
-        {
-          key: 0,
-          fastQuery: true,
-          activityIds: 'com.alipay.android.msp.ui.views.MspContainerActivity',
-          matches:
-            '@[checked=true] < FrameLayout - [text*="免密"][text$="支付"]',
-          exampleUrls: 'https://e.gkd.li/7c789099-9b6f-40a2-bc3b-c73b30891cf0',
-          snapshotUrls: [
-            'https://i.gkd.li/i/14630824', // 关闭前
-            'https://i.gkd.li/i/14630825', // 关闭后
-            'https://i.gkd.li/i/17107841',
-          ],
-        },
-        {
-          key: 1,
-          fastQuery: true,
-          activityIds: 'com.alipay.android.msp.ui.views.MspContainerActivity',
-          matches: [
-            '[text^="开通"][text$="免密支付"][visibleToUser=true]',
-            '@[clickable=true] > [text="关闭"][visibleToUser=true]',
-          ],
-          exampleUrls: 'https://e.gkd.li/c8388cd5-a97f-4683-9ef1-2caa0a24de91',
-          snapshotUrls: 'https://i.gkd.li/i/19449399',
         },
       ],
     },
@@ -471,22 +338,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 23,
-      name: '全屏广告-[银行卡还款服务升级]弹窗',
-      desc: '点击[放弃升级，直接付款]',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds:
-            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
-          matches: '@[clickable=true] >2 [text="放弃升级，直接付款"]',
-          exampleUrls:
-            'https://m.gkd.li/57941037/1b788a34-68f6-43c0-8be4-e13cb8221852',
-          snapshotUrls: 'https://i.gkd.li/i/16106615',
-        },
-      ],
-    },
-    {
       key: 24,
       name: '开屏广告-小程序开屏广告',
       matchTime: 10000,
@@ -502,22 +353,6 @@ export default defineGkdApp({
             '@View[id=null][text=null][childCount=0][visibleToUser=true] < ViewGroup[id=null][text=null][childCount=1][index=parent.childCount.minus(1)] <7 ViewGroup <2 ViewGroup < ViewGroup < LinearLayout < RelativeLayout < [id="android:id/content"]',
           exampleUrls: 'https://e.gkd.li/a243e31f-f1b5-4689-8d1a-c53250be651e',
           snapshotUrls: 'https://i.gkd.li/i/17141999',
-        },
-      ],
-    },
-    {
-      key: 25,
-      name: '功能类-自动授权登录',
-      rules: [
-        {
-          fastQuery: true,
-          actionMaximum: 1,
-          action: 'clickCenter', // clickNode可能无效
-          activityIds:
-            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
-          matches:
-            '[text="支付宝授权"] >3 @[childCount=0][text="同意"] <<n [id="com.alipay.mobile.nebula:id/h5_pc_container"]',
-          snapshotUrls: 'https://i.gkd.li/i/17376764',
         },
       ],
     },
@@ -548,27 +383,6 @@ export default defineGkdApp({
           matches:
             '@TextView[clickable=true][width<110 && height<110] +n [text="产品动态"]',
           snapshotUrls: 'https://i.gkd.li/i/24548034',
-        },
-      ],
-    },
-    {
-      key: 27,
-      name: '功能类-余额宝转出自动勾选[短期不再提示]',
-      actionMaximum: 1,
-      resetMatch: 'activity',
-      rules: [
-        {
-          activityIds:
-            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
-          matches: [
-            '[text^="该笔为你快速转出"]',
-            '@CheckBox + [text$="不再提示"]',
-          ],
-          snapshotUrls: [
-            'https://i.gkd.li/i/22798330', // 勾选前
-            'https://i.gkd.li/i/22798432', // 勾选后
-            'https://i.gkd.li/i/24230171', // 本月
-          ],
         },
       ],
     },
@@ -615,55 +429,6 @@ export default defineGkdApp({
             'https://i.gkd.li/i/24183318',
             'https://i.gkd.li/i/25199767',
           ],
-        },
-      ],
-    },
-    {
-      key: 30,
-      name: '其他-滑动验证时返回',
-      rules: [
-        {
-          fastQuery: true,
-          action: 'back',
-          activityIds:
-            'com.alipay.mobile.nebulax.integration.mpaas.activity.NebulaTransActivity$Main',
-          matches:
-            '[childCount=0][text="为保障您的正常访问请进行验证"] <<n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_trans_progress_rl"]',
-          exampleUrls: 'https://e.gkd.li/f2571f51-3a8c-4e47-a7c5-3363375c1b78',
-          snapshotUrls: 'https://i.gkd.li/i/23158302',
-        },
-      ],
-    },
-    {
-      key: 31,
-      name: '其他-开通刷脸支付弹窗',
-      desc: '点击关闭',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds: 'com.alipay.android.msp.ui.views.MspContainerActivity',
-          matches: [
-            '[text="开通刷脸支付"]',
-            '@[clickable=true] > [text="关闭"]',
-          ],
-          snapshotUrls: 'https://i.gkd.li/i/23455533',
-        },
-      ],
-    },
-    {
-      key: 32,
-      name: '功能类-确认清理已选中的缓存',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds:
-            'com.alipay.mobile.nebulax.integration.mpaas.activity.NebulaActivity$Main',
-          matches: [
-            '[text="是否确认清理已选中的缓存"][visibleToUser=true]',
-            '[text="确定"][visibleToUser=true]',
-          ],
-          exampleUrls: 'https://e.gkd.li/4dfc8429-e633-4cab-8f0e-7cf1f86f98ce',
-          snapshotUrls: 'https://i.gkd.li/i/23619464',
         },
       ],
     },

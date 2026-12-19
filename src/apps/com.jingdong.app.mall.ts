@@ -213,36 +213,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 10,
-      name: '功能类-京东账号登录授权',
-      desc: '自动点击"确认登录"',
-      activityIds: 'com.jingdong.app.mall.WebActivity',
-      rules: '[text="京东登录"] > [desc="确认登录"]',
-      snapshotUrls: 'https://i.gkd.li/i/12901734',
-    },
-    {
-      key: 11,
-      name: '局部广告-支付页面产品推荐',
-      desc: '自动点击右上角"x"',
-      activityIds:
-        'com.jd.lib.settlement.fillorder.activity.NewFillOrderActivity',
-      rules: 'ImageView[clickable=true && desc="关闭"]',
-      snapshotUrls: 'https://i.gkd.li/i/13191146',
-    },
-    {
-      key: 12,
-      name: '全屏广告-购物车页面支付成功弹窗广告',
-      desc: '自动点击正下方的"x"',
-      fastQuery: true,
-      rules: [
-        {
-          activityIds: 'com.jd.lib.cart.ShoppingCartNewActivity',
-          matches: '@ImageView - ViewGroup >2 TextView[text="查看订单"]',
-          snapshotUrls: 'https://i.gkd.li/i/13446362',
-        },
-      ],
-    },
-    {
       key: 13,
       name: '全屏广告-加入购物车后出现的弹窗',
       desc: '点击[继续逛]',
@@ -252,38 +222,6 @@ export default defineGkdApp({
           activityIds: 'com.jd.lib.productdetail.ProductDetailActivity',
           matches: '[text="继续逛"]',
           snapshotUrls: 'https://i.gkd.li/i/15047243',
-        },
-      ],
-    },
-    {
-      key: 14,
-      name: '功能类-支付订单后点击[完成]',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds:
-            '.bundle.cashierfinish.view.CashierUserContentCompleteActivity',
-          matches: '[vid="lib_cashier_finish_back_page_text"]',
-          exampleUrls: 'https://e.gkd.li/ab886df0-2b34-4804-be7d-742a06fadda9',
-          snapshotUrls: 'https://i.gkd.li/i/17358003',
-        },
-      ],
-    },
-    {
-      key: 15,
-      name: '功能类-支付订单后跳过开通[刷脸支付]',
-      matchTime: 10000,
-      actionMaximum: 1,
-      resetMatch: 'activity',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds:
-            'com.wangyin.payment.jdpaysdk.counter.ui.pay.CounterActivity',
-          action: 'back',
-          matches: '[text="开启刷脸支付"][visibleToUser=true]',
-          exampleUrls: 'https://e.gkd.li/bad5489e-0ec6-4039-8e4e-52b4b444f019',
-          snapshotUrls: 'https://i.gkd.li/i/20709175',
         },
       ],
     },

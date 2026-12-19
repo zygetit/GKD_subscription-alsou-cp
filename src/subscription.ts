@@ -16,12 +16,12 @@ apps.forEach((appConfig) => {
 });
 
 export default defineGkdSubscription({
-  id: 666,
-  name: 'AIsouler的GKD订阅-已停止维护',
+  id: 666406,
+  name: 'GKD 精简订阅 · zygetit',
   version: 0,
-  author: 'AIsouler',
-  checkUpdateUrl: './AIsouler_gkd.version.json5',
-  supportUri: 'https://github.com/AIsouler/GKD_subscription/issues/new/choose',
+  author: 'zygetit / AIsouler',
+  checkUpdateUrl: './zygetit_gkd.version.json5',
+  supportUri: 'https://github.com/zygetit/GKD_subscription-alsou-cp/issues',
   categories,
   globalGroups,
   apps: rawApps,

@@ -5,23 +5,6 @@ export default defineGkdApp({
   name: '米游社',
   groups: [
     {
-      key: 3,
-      name: '功能类-自动打卡',
-      desc: '点击[打卡],切换板块自动签到',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds: 'com.mihoyo.hyperion.main.HyperionMainActivity',
-          matches:
-            'TextView[id="com.mihoyo.hyperion:id/signTv"][text="打卡"][visibleToUser=true]',
-          snapshotUrls: [
-            'https://i.gkd.li/i/13721772', // 未打卡
-            'https://i.gkd.li/i/13721776', // 已打卡
-          ],
-        },
-      ],
-    },
-    {
       key: 6,
       name: '全屏广告-游戏版本活动',
       desc: '点击关闭',

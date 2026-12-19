@@ -54,22 +54,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 10,
-      name: '功能类-选择图片时自动勾选原图',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds:
-            'com.ss.android.ugc.aweme.im.sdk.media.choose.MediaChooseActivity',
-          matches: '[text="原图"][desc^="未选中"]',
-          snapshotUrls: [
-            'https://i.gkd.li/i/13946092', //未勾选原图
-            'https://i.gkd.li/i/13946033', //已勾选原图
-          ],
-        },
-      ],
-    },
-    {
       key: 11,
       name: '全屏广告',
       rules: [

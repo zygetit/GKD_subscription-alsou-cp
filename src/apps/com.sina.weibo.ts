@@ -252,19 +252,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 24,
-      name: '功能类-关闭点赞时的验证',
-      rules: [
-        {
-          activityIds: '.geetest.GeetCheckActivityForNet',
-          matches:
-            'Button[text^="关闭验证"][clickable=true][visibleToUser=true]',
-          exampleUrls: 'https://e.gkd.li/7a8ed873-a6e8-4260-9f5c-3ff05d5788db',
-          snapshotUrls: 'https://i.gkd.li/i/16827853',
-        },
-      ],
-    },
-    {
       key: 25,
       name: '功能类-关主页自动切换到[关注的人]TAB',
       actionMaximum: 1,

@@ -22,24 +22,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 2,
-      name: '功能类-更新与已安装界面-点击[查看更多]',
-      fastQuery: true,
-      rules: [
-        {
-          activityIds: [
-            'com.apkpure.aegon.main.activity.MainTabActivity',
-            'com.apkpure.aegon.main.activity.AppManagerActivity',
-            'com.apkpure.aegon.cms.activity.CommonActivity',
-            'com.apkpure.aegon.main.activity.AppMoreActivity',
-          ],
-          matches:
-            '@ViewGroup[clickable=true] > [text="查看更多"][visibleToUser=true]',
-          snapshotUrls: 'https://i.gkd.li/i/15469126',
-        },
-      ],
-    },
-    {
       key: 3,
       name: '分段广告-更新界面软件推荐',
       activityIds: [

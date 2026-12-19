@@ -132,59 +132,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 7,
-      name: '功能类-登录授权',
-      desc: '自动点击登录',
-      rules: [
-        {
-          key: 1,
-          fastQuery: true,
-          matchRoot: true,
-          actionMaximum: 3,
-          actionCd: 500,
-          activityIds: [
-            'com.tencent.biz.qrcode.activity.QRLoginAuthActivity',
-            'com.tencent.open.agent.PublicFragmentActivityForOpenSDK',
-            'com.tencent.open.agent.QuickLoginAuthorityActivity',
-          ],
-          matches: [
-            '[text="登录确认" || text$="申请使用"][visibleToUser=true]',
-            'Button[text="登录" || text="同意" || text="确认"][clickable=true][visibleToUser=true]',
-          ],
-          snapshotUrls: [
-            'https://i.gkd.li/i/20737721',
-            'https://i.gkd.li/i/20737651',
-            'https://i.gkd.li/i/20737675',
-            'https://i.gkd.li/i/20737673',
-            'https://i.gkd.li/i/22631619',
-          ],
-        },
-      ],
-    },
-    {
-      key: 10,
-      name: '功能类-自动勾选原图',
-      desc: '发送图片时自动勾选原图，可手动取消勾选',
-      actionMaximum: 1,
-      rules: [
-        {
-          fastQuery: true,
-          activityIds: [
-            '.activity.SplashActivity',
-            'com.tencent.qqnt.qbasealbum.WinkHomeActivity',
-            '.activity.photo.album.NewPhotoListActivity',
-          ],
-          matches: '@CheckBox[checked=false] + [text="原图"]',
-          snapshotUrls: [
-            'https://i.gkd.li/i/12705556', // 未勾选原图
-            'https://i.gkd.li/i/12705559', // 已勾选原图
-            'https://i.gkd.li/i/13295142',
-            'https://i.gkd.li/i/13476247',
-          ],
-        },
-      ],
-    },
-    {
       key: 11,
       name: '功能类-自动点击查看原图',
       desc: '查看图片时自动点击原图',
@@ -312,64 +259,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 27,
-      name: '功能类-自动领取群聊红包',
-      desc: '自己发的红包、专属红包、口令红包、私聊红包不领',
-      rules: [
-        {
-          key: 0,
-          fastQuery: true,
-          activityIds: '.activity.SplashActivity',
-          matches:
-            'ImageView[childCount=0] <<(1,2) RelativeLayout < FrameLayout +2 LinearLayout >3 @ViewGroup[clickable=true][!(getChild(childCount.minus(1)).text^="已")] + TextView[text="拼手气红包"]',
-          exampleUrls:
-            'https://m.gkd.li/57941037/7a933a7f-dc5a-4eb7-8a6f-fe3cc4e8fb5e',
-          snapshotUrls: [
-            'https://i.gkd.li/i/14221309',
-            'https://i.gkd.li/i/18574530',
-            'https://i.gkd.li/i/18725007',
-            'https://i.gkd.li/i/24551887',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          fastQuery: true,
-          activityIds: [
-            'cooperation.qwallet.plugin.QWalletToolFragmentActivity',
-            'com.tencent.biz.TenpayActivity',
-          ],
-          anyMatches: [
-            '@[desc="关闭"][clickable=true] < RelativeLayout -2 ViewGroup >4 [text^="来晚一步"][visibleToUser=true]',
-            '[desc="拆红包"][visibleToUser=true]',
-          ],
-          exampleUrls:
-            'https://m.gkd.li/57941037/61006833-9806-45b2-b3a1-55b9b248958f',
-          snapshotUrls: [
-            'https://i.gkd.li/i/14221242',
-            'https://i.gkd.li/i/18724880',
-            'https://i.gkd.li/i/24551748',
-          ],
-        },
-        {
-          preKeys: [1],
-          key: 2,
-          fastQuery: true,
-          activityIds: [
-            'cooperation.qwallet.plugin.QWalletToolFragmentActivity',
-            'com.tencent.biz.TenpayActivity',
-          ],
-          matches: '@[desc="返回"] +n [text="红包记录"]',
-          exampleUrls:
-            'https://m.gkd.li/57941037/b90e6a69-ac57-41a5-bd2c-c500b92a58ba',
-          snapshotUrls: [
-            'https://i.gkd.li/i/14221279',
-            'https://i.gkd.li/i/24551886',
-          ],
-        },
-      ],
-    },
-    {
       key: 29,
       name: '功能类-申请入群后自动点击右上角关闭',
       actionMaximum: 1,
@@ -382,21 +271,6 @@ export default defineGkdApp({
             'TextView[text="关闭"][visibleToUser=true]',
           ],
           snapshotUrls: 'https://i.gkd.li/i/14235163',
-        },
-      ],
-    },
-    {
-      key: 31,
-      name: '功能类-授权登录时关闭获取QQ好友关系',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds:
-            'com.tencent.open.agent.PublicFragmentActivityForOpenSDK',
-          matches:
-            '@CompoundButton[checked=true] - RelativeLayout > [text="你的QQ好友关系"]',
-          exampleUrls: 'https://e.gkd.li/4d69a243-6a57-47ca-bc25-0a5353d80179',
-          snapshotUrls: 'https://i.gkd.li/i/16929347',
         },
       ],
     },
@@ -416,21 +290,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 33,
-      name: '功能类-自动解锁 Windows QQ',
-      fastQuery: true,
-      matchTime: 10000,
-      actionMaximum: 1,
-      rules: [
-        {
-          activityIds:
-            'com.tencent.biz.qrcode.activity.UnlockPCQuickVerifyActivity',
-          matches: '[text="解锁"]',
-          snapshotUrls: 'https://i.gkd.li/i/15360265',
-        },
-      ],
-    },
-    {
       key: 34,
       name: '功能类-关闭体验模式提醒',
       desc: '点击[我知道了]',
@@ -443,22 +302,6 @@ export default defineGkdApp({
             '[text="我知道了"][clickable=true]',
           ],
           snapshotUrls: 'https://i.gkd.li/i/24561058',
-        },
-      ],
-    },
-    {
-      key: 35,
-      name: '功能类-自动跳转第三方应用',
-      desc: '点击[允许]',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds: '.activity.QQBrowserActivity',
-          matches: [
-            '[text$="打开其他应用"]',
-            '[text="允许"][clickable=true][visibleToUser=true]',
-          ],
-          snapshotUrls: 'https://i.gkd.li/i/25142977',
         },
       ],
     },

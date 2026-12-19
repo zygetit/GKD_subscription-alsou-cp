@@ -280,35 +280,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 12,
-      name: '功能类-付款后自动点击完成',
-      fastQuery: true,
-      rules: [
-        {
-          key: 0,
-          activityIds:
-            'com.sankuai.waimai.platform.machpro.container.WMMPActivity',
-          matches: [
-            '[text="商家已接单" || text="等待商家接单"][visibleToUser=true]',
-            '[text="完成"][visibleToUser=true]',
-          ],
-          snapshotUrls: [
-            'https://i.gkd.li/i/14163717',
-            'https://i.gkd.li/i/17158063',
-          ],
-        },
-        {
-          key: 1,
-          action: 'clickCenter', // https://github.com/AIsouler/GKD_subscription/issues/1028
-          activityIds:
-            'com.meituan.android.hybridcashier.HybridCashierActivity',
-          matches:
-            '[text="支付成功"] >5 @[visibleToUser=true][text="完成"] <<n [vid="mil_container"]',
-          snapshotUrls: 'https://i.gkd.li/i/14392284',
-        },
-      ],
-    },
-    {
       key: 13,
       name: '局部广告-直播讲解悬浮窗',
       desc: '点击关闭',

@@ -233,22 +233,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 11,
-      name: '功能类-发送图片时自动勾选原图',
-      fastQuery: true,
-      rules: [
-        {
-          activityIds:
-            'com.xunmeng.pinduoduo.app_album.album.MultiImageSelectorActivity',
-          matches: '@[text="原图"][checked=false] + [text="发送"]',
-          snapshotUrls: [
-            'https://i.gkd.li/i/13925378', // checked=false
-            'https://i.gkd.li/i/13925380', // checked=true
-          ],
-        },
-      ],
-    },
-    {
       key: 12,
       name: '全屏广告-下单后出现的弹窗',
       desc: '点击关闭',

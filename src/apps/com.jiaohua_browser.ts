@@ -69,26 +69,5 @@ export default defineGkdApp({
         },
       ],
     },
-    {
-      key: 4,
-      name: '功能类-点击[我保证我已满18岁]',
-      matchTime: 10000,
-      actionMaximum: 1,
-      resetMatch: 'app',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds: '.MainActivity',
-          matches:
-            '@ViewGroup[childCount=1][clickable=true][visibleToUser=true] > [text^="我保证我已满18岁" || text^="我保證我已滿18歲"]',
-          exampleUrls: 'https://e.gkd.li/f890ac7e-8626-4fc3-85c1-83d6776cb3f4',
-          snapshotUrls: [
-            'https://i.gkd.li/i/20711995',
-            'https://i.gkd.li/i/20718577',
-          ],
-          excludeSnapshotUrls: 'https://i.gkd.li/i/20713533',
-        },
-      ],
-    },
   ],
 });

@@ -132,18 +132,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 10,
-      name: '功能类-起点中文网登录自动确认',
-      desc: '自动点击"登录"',
-      rules: [
-        {
-          activityIds: 'com.qidian.QDReader.ui.activity.QDBrowserActivity',
-          matches: '[id="scanLogin"]',
-          snapshotUrls: 'https://i.gkd.li/i/12903081',
-        },
-      ],
-    },
-    {
       key: 11,
       name: '局部广告-信息流广告',
       desc: '点击关闭',

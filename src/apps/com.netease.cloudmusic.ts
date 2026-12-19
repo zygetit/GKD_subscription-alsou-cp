@@ -232,18 +232,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 14,
-      name: '功能类-扫码后自动点击[授权登录]',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds: '.module.login.LoginPermissionActivity',
-          matches: '[text="授权登录"][clickable=true]',
-          snapshotUrls: 'https://i.gkd.li/i/14830218',
-        },
-      ],
-    },
-    {
       key: 16,
       name: '分段广告-搜索页广告',
       desc: '该规则触发时会导致输入法收起',

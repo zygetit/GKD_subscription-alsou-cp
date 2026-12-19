@@ -132,19 +132,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 5,
-      name: '全屏广告-付款后弹窗广告',
-      rules: [
-        {
-          fastQuery: true,
-          activityIds: 'me.ele.component.pops2.TransparentAppWebActivity',
-          matches:
-            'View[childCount=2] > View[childCount=2] > @Button[text="关闭"][clickable=true] <<n [id="me.ele:id/inside_web_view"]',
-          snapshotUrls: 'https://i.gkd.li/i/13205301',
-        },
-      ],
-    },
-    {
       key: 6,
       name: '全屏广告-吃货卡续费弹窗',
       rules: [
